@@ -42,22 +42,39 @@ createHtmlElement() {
     const codigo = document.createElement("p");
     codigo.textContent = "Code: " + this.code;
 
+    //aca esta el link para abrir la imagen en otra pestaña
+    const link = document.createElement("a");
+    link.href = this.imagen;
+    link.target = "_blank";
+
     const imagen = document.createElement("img");
     imagen.src = this.imagen;
     imagen.alt = this.code;
+    //guardo la imagen en el link
+    link.appendChild(imagen);
 
     const suit = document.createElement("p");
-    palo.textContent = "Suit: " + this.suit;
+    suit.textContent = "Suit: " + this.suit;
 
     const valor = document.createElement("p");
     valor.textContent = "Value: " + this.value;
 
-    divCarta.appendChild(imagen);
+    //el boton para guardar
+    const botonGuardar = document.createElement("button");
+    botonGuardar.textContent = "Guardar";
+    botonGuardar.addEventListener("click", () => {
+        this.guardarCarta();});
+
+    divCarta.appendChild(link);
     divCarta.appendChild(codigo);
     divCarta.appendChild(suit);
     divCarta.appendChild(valor);
+    divCarta.appendChild(botonGuardar);
 
     return divCarta;
+}
+guardarCarta() {
+    console.log("Carta guardada");
 }
 
 }
