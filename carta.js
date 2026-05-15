@@ -63,7 +63,7 @@ createHtmlElement() {
     const botonGuardar = document.createElement("button");
     botonGuardar.textContent = "Guardar";
     botonGuardar.addEventListener("click", () => {
-        this.guardarCarta();});
+        Carta.guardarCarta(this);});
 
     divCarta.appendChild(link);
     divCarta.appendChild(codigo);
@@ -73,8 +73,25 @@ createHtmlElement() {
 
     return divCarta;
 }
-guardarCarta() {
-    console.log("Carta guardada");
-}
 
-}
+
+
+
+//metodo de clase
+static guardarCarta(carta) {
+    //uso las cartas tomadaas y si no hay nada creo un array vacio
+    let cartasTomadas = JSON.parse(localStorage.getItem("cartas")) || [];
+    let repetida = false;
+    //voy a recorrer mi array para verificar que no haya repetidas
+    cartasTomadas.forEach(c => {
+        if (c.code === carta.code) {
+            repetida = true;
+        }
+});
+if (!repetida) {
+    //si no se repite la guardo
+    cartasTomadas.push(carta);
+    //guardo en el local storage el array actualizado
+    localStorage.setItem("cartas", JSON.stringify(cartasTomadas));}
+
+}}
